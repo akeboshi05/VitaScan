@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>VitaScan - AI Nutrition & Calorie Tracker</title>
+
+    <link rel="stylesheet"
+          href="/assets/css/style.css?v=3.4">
+
+    <link rel="stylesheet"
+          href="/assets/css/backgrounds.css?v=3.5">
+
+    <link rel="stylesheet"
+          href="/assets/css/features.css?v=3.6">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon"
+          href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232255ad%22/%3E%3Cpath d=%22M8 8l8 17 8-17%22 stroke=%22white%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <a class="wordmark" href="#home">
+            Vita<span>Scan</span>
+        </a>
+
+        <nav id="nav" aria-label="Điều hướng chính">
+
+            <!-- FOOD COMPARISON -->
+
+            <a href="#comparison"
+               title="So sánh món ăn"
+               aria-label="So sánh món ăn">
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 3v18M4 21h16M3 7h18M6 7l-4 8h8L6 7Zm12 0-4 8h8l-4-8Z"/>
+
+                </svg>
+
+                <span>So sánh</span>
+            </a>
+
+            <!-- FOOD SCANNER -->
+
+            <a href="#scanner"
+               title="Quét món ăn"
+               aria-label="Quét món ăn">
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18"/>
+
+                </svg>
+
+                <span>Quét món ăn</span>
+            </a>
+
+            <!-- NUTRITION DASHBOARD -->
+
+            <a href="#dashboard"
+               title="Nhật ký dinh dưỡng"
+               aria-label="Nhật ký dinh dưỡng">
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+
+                </svg>
+
+                <span>Nhật ký dinh dưỡng</span>
+            </a>
+
+            <!-- AI CHATBOT -->
+
+            <a href="#chat"
+               title="Trợ lý AI"
+               aria-label="Trợ lý AI">
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.9-4A8.5 8.5 0 1 1 21 11.5Z"/>
+                    <path d="M9 11h7m-7 4h4"/>
+
+                </svg>
+
+                <span>Trợ lý AI</span>
+            </a>
+
+            <!-- COMMUNITY -->
+
+            <a href="#community"
+               title="Cộng đồng"
+               aria-label="Cộng đồng">
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="9" cy="8" r="3"/>
+                    <path d="M3 21v-2a6 6 0 0 1 12 0v2m2-16a3 3 0 0 1 0 6m4 10v-2a6 6 0 0 0-4-5.7"/>
+
+                </svg>
+
+                <span>Cộng đồng</span>
+            </a>
+
+            <!-- ACCOUNT -->
+
+            <a href="#profile"
+               title="Tài khoản"
+               aria-label="Tài khoản">
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                </svg>
+
+                <span>Tài khoản</span>
+            </a>
+
+            <!-- ADMIN -->
+
+            <a href="#admin"
+               id="adminLink"
+               title="Quản trị"
+               aria-label="Quản trị"
+               hidden>
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 22S3 18 3 10V5l9-3 9 3v5c0 8-9 12-9 12Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+
+                </svg>
+
+                <span>Quản trị</span>
+            </a>
+
+        </nav>
+
+        <!-- STREAK AND ACCOUNT -->
+
+        <div class="top-actions">
+
+            <a id="streakLink"
+               class="streak-link"
+               href="#profile"
+               title="Chuỗi đăng nhập và danh hiệu"
+               hidden>
+
+                <svg class="ui-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-5-3-8-4-9 0 4-4 8-4 12a8 8 0 0 0 8 8Z"/>
+
+                    <path d="M12 22a3 3 0 0 0 3-3c0-2-3-4-3-4s-3 2-3 4a3 3 0 0 0 3 3Z"/>
+
+                </svg>
+
+                <span id="streakCount">0</span>
+            </a>
+
+            <a class="quick-scan" href="#scanner">
+                + Ghi món ăn
+            </a>
+
+            <a class="account-link" href="#profile">
+                <span id="userBadge">Khách</span>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+
+    <div class="workspace">
+
+        <main>
+
+            <div id="notice"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <!-- ==================================
+                 HOME PAGE
+            =================================== -->
+
+            <section id="home" class="page">
+
+                <div class="page-heading">
+
+                    <h1>Nhật ký dinh dưỡng</h1>
+
+                    <p class="page-description">
+                        Ghi lại bữa ăn và theo dõi
+                        dinh dưỡng hằng ngày.
+                    </p>
+
+                </div>
+
+                <div class="guest-layout">
+
+                    <article class="card">
+
+                        <h2>Bắt đầu nhật ký của bạn</h2>
+
+                        <p>
+                            Đăng nhập để xem nhật ký,
+                            tổng năng lượng và lịch sử cân nặng.
+                        </p>
+
+                        <a class="button" href="#profile">
+                            Đăng nhập / Đăng ký
+                        </a>
+
+                    </article>
+
+                    <article class="card">
+
+                        <h2>Tra cứu thực phẩm</h2>
+
+                        <p>
+                            Tìm món ăn và tính dinh dưỡng
+                            theo khối lượng mà không cần tài khoản.
+                        </p>
+
+                        <a class="button secondary"
+                           href="#scanner">
+                            Tra cứu món ăn
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ==================================
+                 FOOD SCANNER
+            =================================== -->
+
+            <section id="scanner" class="page" hidden>
+
+                <div class="page-heading">
+
+                    <h1>Ghi món ăn</h1>
+
+                    <p class="page-description">
+                        Tìm món trong danh mục hoặc
+                        tải ảnh để AI hỗ trợ nhận diện.
+                    </p>
+
+                </div>
+
+                <div class="grid two">
+
+                    <!-- IMAGE UPLOAD -->
+
+                    <article class="card">
+
+                        <h2>Ảnh món ăn</h2>
+
+                        <p class="card-description">
+                            Tải hình ảnh để AI gợi ý tên món.
+                        </p>
+
+                        <form id="scanForm">
+
+                            <label class="upload-field">
+
+                                <span class="upload-icon">
+
+                                    <svg class="ui-icon"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         aria-hidden="true">
+
+                                        <path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+
+                                    </svg>
+
+                                </span>
+
+                                <span class="upload-title">
+                                    Chọn ảnh hoặc chụp ảnh
+                                </span>
+
+                                <span class="upload-help">
+                                    JPG, PNG, WebP · tối đa 5 MB
+                                </span>
+
+                                <input type="file"
+                                       id="scanImage"
+                                       name="image"
+                                       accept="image/jpeg,image/png,image/webp"
+                                       required>
+
+                            </label>
+
+                            <img id="preview"
+                                 class="preview"
+                                 alt="Ảnh món ăn đã chọn"
+                                 hidden>
+
+                            <label class="check">
+
+                                <input type="checkbox" required>
+
+                                Tôi đồng ý gửi ảnh đến
+                                dịch vụ AI khi đã cấu hình.
+
+                            </label>
+
+                            <button type="submit">
+
+                                <svg class="ui-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.7"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18"/>
+
+                                </svg>
+
+                                Nhận diện món ăn
+
+                            </button>
+
+                        </form>
+
+                        <p id="scanStatus"
+                           class="muted"
+                           role="status">
+
+                            Có thể bỏ qua ảnh và chọn món thủ công.
+
+                        </p>
+
+                        <div id="candidates"
+                             class="actions">
+                        </div>
+
+                    </article>
+
+                    <!-- PORTION CALCULATOR -->
+
+                    <article class="card">
+
+                        <h2>Khẩu phần &amp; kết quả</h2>
+
+                        <p class="card-description">
+                            Xác nhận thông tin trước khi tính dinh dưỡng.
+                        </p>
+
+                        <form id="portionForm">
+
+                            <label>
+                                Tên món
+
+                                <select id="foodSelect"
+                                        name="food_id"
+                                        required>
+                                </select>
+                            </label>
+
+                            <label>
+                                Khối lượng (gram)
+
+                                <input type="number"
+                                       name="grams"
+                                       min="1"
+                                       max="3000"
+                                       step="0.1"
+                                       value="100"
+                                       required>
+                            </label>
+
+                            <label>
+                                Bữa ăn
+
+                                <select name="meal">
+
+                                    <option value="breakfast">
+                                        Bữa sáng
+                                    </option>
+
+                                    <option value="lunch">
+                                        Bữa trưa
+                                    </option>
+
+                                    <option value="dinner">
+                                        Bữa tối
+                                    </option>
+
+                                    <option value="snack">
+                                        Bữa phụ
+                                    </option>
+
+                                </select>
+                            </label>
+
+                            <label>
+                                Ngày
+
+                                <input type="date"
+                                       id="mealDate"
+                                       name="eaten_on"
+                                       required>
+                            </label>
+
+                            <div class="actions">
+
+                                <button type="submit">
+                                    Tính dinh dưỡng
+                                </button>
+
+                                <button type="button"
+                                        id="saveMeal"
+                                        class="secondary">
+                                    Lưu nhật ký
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div id="portionResult"
+                             class="metrics"
+                             aria-live="polite">
+                        </div>
+
+                        <p class="muted">
+                            Kết quả = giá trị dinh dưỡng trên
+                            100 g × khối lượng / 100.
+                            Số liệu minh họa.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <!-- FOOD DATABASE -->
+
+                <article class="card">
+
+                    <h2>Danh mục thực phẩm</h2>
+
+                    <input type="search"
+                           id="foodSearch"
+                           placeholder="Tìm tên món..."
+                           aria-label="Tìm món">
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Món ăn / 100 g</th>
+                                    <th>kcal</th>
+                                    <th>Protein (g)</th>
+                                    <th>Carb (g)</th>
+                                    <th>Fat (g)</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="foodRows"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ==================================
+                 FOOD COMPARISON - NEW FEATURE
+            =================================== -->
+
+            <section id="comparison" class="page" hidden>
+
+                <div class="page-heading">
+
+                    <h1>So sánh món ăn</h1>
+
+                    <p class="page-description">
+                        So sánh hai khẩu phần dựa trên
+                        dữ liệu dinh dưỡng VitaScan.
+                    </p>
+
+                </div>
+
+                <article class="card">
+
+                    <form id="compareForm">
+
+                        <div class="grid two">
+
+                            <!-- FOOD A -->
+
+                            <div class="compare-choice">
+
+                                <h2>Món A</h2>
+
+                                <label>
+
+                                    Tìm món
+
+                                    <input id="compareSearchA"
+                                           type="search"
+                                           placeholder="Nhập tên món">
+
+                                </label>
+
+                                <label>
+
+                                    Thực phẩm
+
+                                    <select id="compareFoodA"
+                                            required>
+                                    </select>
+
+                                </label>
+
+                                <label>
+
+                                    Khối lượng (g)
+
+                                    <input id="compareGramsA"
+                                           type="number"
+                                           min="1"
+                                           max="3000"
+                                           step="0.1"
+                                           value="100"
+                                           required>
+
+                                </label>
+
+                            </div>
+
+                            <!-- FOOD B -->
+
+                            <div class="compare-choice">
+
+                                <h2>Món B</h2>
+
+                                <label>
+
+                                    Tìm món
+
+                                    <input id="compareSearchB"
+                                           type="search"
+                                           placeholder="Nhập tên món">
+
+                                </label>
+
+                                <label>
+
+                                    Thực phẩm
+
+                                    <select id="compareFoodB"
+                                            required>
+                                    </select>
+
+                                </label>
+
+                                <label>
+
+                                    Khối lượng (g)
+
+                                    <input id="compareGramsB"
+                                           type="number"
+                                           min="1"
+                                           max="3000"
+                                           step="0.1"
+                                           value="100"
+                                           required>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit">
+                            So sánh dinh dưỡng
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <!-- COMPARISON RESULT -->
+
+                <article class="card">
+
+                    <h2>Kết quả so sánh</h2>
+
+                    <div id="compareResult"
+                         aria-live="polite">
+
+                        <p class="muted">
+                            Chọn hai món để xem kết quả.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ==================================
+                 NUTRITION DASHBOARD
+            =================================== -->
+
+            <section id="dashboard" class="page" hidden>
+
+                <div class="page-heading diary-heading">
+
+                    <div>
+
+                        <h1>Nhật ký dinh dưỡng</h1>
+
+                        <p class="page-description">
+                            Theo dõi bữa ăn và tổng
+                            dinh dưỡng theo ngày.
+                        </p>
+
+                    </div>
+
+                    <a class="button" href="#scanner">
+                        + Ghi món ăn
+                    </a>
+
+                </div>
+
+                <!-- DATE CONTROL -->
+
+                <div class="diary-date">
+
+                    <label for="logDate">
+                        Ngày ghi nhận
+                    </label>
+
+                    <div class="date-controls">
+
+                        <button id="prevDay"
+                                class="secondary date-arrow"
+                                type="button"
+                                aria-label="Ngày trước">
+                            ‹
+                        </button>
+
+                        <input id="logDate"
+                               type="date"
+                               aria-label="Ngày xem nhật ký">
+
+                        <button id="nextDay"
+                                class="secondary date-arrow"
+                                type="button"
+                                aria-label="Ngày sau">
+                            ›
+                        </button>
+
+                        <button id="todayButton"
+                                class="secondary"
+                                type="button">
+                            Hôm nay
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="diary-layout">
+
+                    <div class="diary-main">
+
+                        <article class="card energy-card">
+
+                            <div class="section-line">
+
+                                <h2>Tổng năng lượng</h2>
+
+                                <a href="#profile">
+                                    Chỉnh mục tiêu
+                                </a>
+
+                            </div>
+
+                            <div id="energySummary"></div>
+
+                            <div id="dailyMetrics"
+                                 class="metrics">
+                            </div>
+
+                        </article>
+
+                        <article class="card diary-card">
+
+                            <h2>Nhật ký bữa ăn</h2>
+
+                            <div id="logList"></div>
+
+                        </article>
+
+                    </div>
+
+                    <aside class="diary-aside">
+
+                        <article class="card">
+
+                            <h2>Năng lượng 7 ngày gần nhất</h2>
+
+                            <div id="calorieChart"></div>
+
+                        </article>
+
+                        <article class="card">
+
+                            <h2>Cân nặng</h2>
+
+                            <div id="weightChart"></div>
+
+                            <a href="#profile">
+                                Cập nhật cân nặng
+                            </a>
+
+                        </article>
+
+                        <p class="muted">
+                            Dinh dưỡng mang tính tham khảo.
+                            Mục tiêu năng lượng do bạn tự đặt;
+                            không phải khuyến nghị cá nhân.
+                        </p>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+            <!-- ==================================
+                 AI CHATBOT
+            =================================== -->
+
+            <section id="chat" class="page" hidden>
+
+                <div class="page-heading">
+
+                    <h1>Trợ lý dinh dưỡng</h1>
+
+                    <p class="page-description">
+                        Tìm hiểu thực phẩm và so sánh các khẩu phần.
+                    </p>
+
+                </div>
+
+                <article class="card">
+
+                    <p class="muted">
+
+                        Hỏi về món ăn hoặc so sánh khẩu phần.
+                        Không gửi thông tin nhạy cảm.
+                        Khi bật AI, câu hỏi và lịch sử gần đây
+                        được gửi tới OpenAI; nếu chưa bật,
+                        hệ thống tra cứu theo từ khóa.
+
+                    </p>
+
+                    <div id="chatMessages"
+                         class="chat"
+                         aria-live="polite">
+                    </div>
+
+                    <div class="actions">
+
+                        <button type="button"
+                                class="secondary prompt"
+                                data-prompt="So sánh cơm trắng và ức gà chín">
+
+                            So sánh món ăn
+
+                        </button>
+
+                        <button type="button"
+                                class="secondary prompt"
+                                data-prompt="Gợi ý thói quen ăn uống cân bằng">
+
+                            Ăn uống cân bằng
+
+                        </button>
+
+                    </div>
+
+                    <form id="chatForm"
+                          class="chat-form">
+
+                        <input type="text"
+                               name="message"
+                               maxlength="2000"
+                               placeholder="Nhập câu hỏi..."
+                               aria-label="Câu hỏi"
+                               required>
+
+                        <button type="submit">
+                            Gửi
+                        </button>
+
+                    </form>
+
+                    <p id="chatMode" class="muted"></p>
+
+                </article>
+
+            </section>
+
+            <!-- ==================================
+                 COMMUNITY
+            =================================== -->
+
+            <section id="community" class="page" hidden>
+
+                <div class="page-heading">
+
+                    <h1>Cộng đồng VitaScan</h1>
+
+                    <p class="page-description">
+                        Chia sẻ hình ảnh, video
+                        và những bữa ăn của bạn.
+                    </p>
+
+                </div>
+
+                <article class="card">
+
+                    <h2>Tạo bài viết</h2>
+
+                    <form id="postForm">
+
+                        <label>
+
+                            Nội dung
+
+                            <textarea name="body"
+                                      rows="3"
+                                      maxlength="3000"
+                                      placeholder="Công thức, bữa ăn hoặc trải nghiệm..."
+                                      required></textarea>
+
+                        </label>
+
+                        <label>
+
+                            Ảnh hoặc video MP4/WebM (tối đa 20 MB)
+
+                            <input type="file"
+                                   name="media"
+                                   accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+
+                        </label>
+
+                        <p class="muted">
+                            Tệp đính kèm được lưu công khai
+                            trên máy chủ. Chỉ đăng nội dung
+                            bạn có quyền chia sẻ.
+                        </p>
+
+                        <button type="submit">
+                            Đăng bài
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <div id="feed"></div>
+
+                <div class="actions">
+
+                    <button id="prevPosts"
+                            type="button"
+                            class="secondary">
+                        Trang trước
+                    </button>
+
+                    <span id="postPage"></span>
+
+                    <button id="nextPosts"
+                            type="button"
+                            class="secondary">
+                        Trang sau
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ==================================
+                 ACCOUNT AND PROFILE
+            =================================== -->
+
+            <section id="profile" class="page" hidden>
+
+                <div class="page-heading">
+
+                    <h1>Tài khoản của bạn</h1>
+
+                    <p class="page-description">
+                        Quản lý hồ sơ và mục tiêu cá nhân.
+                    </p>
+
+                </div>
+
+                <div id="authArea" class="grid two">
+
+                    <!-- LOGIN -->
+
+                    <article class="card">
+
+                        <h2>Đăng nhập</h2>
+
+                        <form id="loginForm">
+
+                            <label>
+
+                                Email
+
+                                <input type="email"
+                                       name="email"
+                                       autocomplete="email"
+                                       required>
+
+                            </label>
+
+                            <label>
+
+                                Mật khẩu
+
+                                <input type="password"
+                                       name="password"
+                                       autocomplete="current-password"
+                                       required>
+
+                            </label>
+
+                            <button type="submit">
+                                Đăng nhập
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                    <!-- REGISTER -->
+
+                    <article class="card">
+
+                        <h2>Đăng ký</h2>
+
+                        <form id="registerForm">
+
+                            <label>
+
+                                Họ tên
+
+                                <input type="text"
+                                       name="name"
+                                       maxlength="80"
+                                       required>
+
+                            </label>
+
+                            <label>
+
+                                Email
+
+                                <input type="email"
+                                       name="email"
+                                       autocomplete="email"
+                                       required>
+
+                            </label>
+
+                            <label>
+
+                                Mật khẩu (ít nhất 8 ký tự)
+
+                                <input type="password"
+                                       name="password"
+                                       minlength="8"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       required>
+
+                            </label>
+
+                            <button type="submit">
+                                Tạo tài khoản
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                </div>
+
+                <!-- LOGIN STREAK -->
+
+                <article id="streakPanel"
+                         class="card"
+                         hidden>
+
+                    <div class="section-line">
+
+                        <h2>Chuỗi đăng nhập &amp; danh hiệu</h2>
+
+                    </div>
+
+                    <div id="streakStats"
+                         class="streak-stats">
+                    </div>
+
+                    <p id="streakNext" class="muted"></p>
+
+                    <div class="energy-track"
+                         aria-hidden="true">
+
+                        <div id="streakProgress"
+                             class="energy-fill">
+                        </div>
+
+                    </div>
+
+                    <p class="muted streak-explanation">
+
+                        Mỗi ngày đăng nhập hoặc mở VitaScan
+                        với phiên hợp lệ được tính một lần
+                        theo giờ Việt Nam.
+
+                        Danh hiệu đã mở khóa được giữ lại
+                        khi chuỗi bị gián đoạn.
+
+                    </p>
+
+                    <form id="titleForm">
+
+                        <label for="titleSelect">
+                            Danh hiệu hiển thị trong Cộng đồng
+                        </label>
+
+                        <div class="title-controls">
+
+                            <select id="titleSelect"
+                                    name="title_id">
+                            </select>
+
+                            <button type="submit">
+                                Lưu danh hiệu
+                            </button>
+
+                        </div>
+
+                        <p id="titlePreview"
+                           class="title-preview"
+                           aria-live="polite">
+                        </p>
+
+                    </form>
+
+                    <div id="titleList"
+                         class="title-list">
+                    </div>
+
+                </article>
+
+                <!-- USER PROFILE -->
+
+                <article id="profileArea"
+                         class="card"
+                         hidden>
+
+                    <form id="profileForm">
+
+                        <div class="grid two">
+
+                            <label>
+
+                                Họ tên
+
+                                <input type="text"
+                                       name="name"
+                                       required>
+
+                            </label>
+
+                            <label>
+
+                                Tuổi (18+)
+
+                                <input type="number"
+                                       name="age"
+                                       min="18"
+                                       max="120">
+
+                            </label>
+
+                            <label>
+
+                                Chiều cao (cm)
+
+                                <input type="number"
+                                       name="height_cm"
+                                       min="80"
+                                       max="250"
+                                       step="0.1">
+
+                            </label>
+
+                            <label>
+
+                                Cân nặng (kg)
+
+                                <input type="number"
+                                       name="weight_kg"
+                                       min="25"
+                                       max="350"
+                                       step="0.1">
+
+                            </label>
+
+                            <label>
+
+                                Cân nặng mục tiêu (kg)
+
+                                <input type="number"
+                                       name="goal_weight_kg"
+                                       min="25"
+                                       max="350"
+                                       step="0.1">
+
+                            </label>
+
+                            <label>
+
+                                Mục tiêu kcal/ngày (tự nhập)
+
+                                <input type="number"
+                                       name="calorie_goal"
+                                       min="1200"
+                                       max="6000"
+                                       required>
+
+                            </label>
+
+                        </div>
+
+                        <p class="muted">
+                            Mục tiêu mặc định là giá trị demo,
+                            không phải khuyến nghị cá nhân.
+                        </p>
+
+                        <div id="bmi" class="metrics"></div>
+
+                        <div class="actions">
+
+                            <button type="submit">
+                                Lưu hồ sơ
+                            </button>
+
+                            <button id="logout"
+                                    class="secondary"
+                                    type="button">
+                                Đăng xuất
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </article>
+
+            </section>
+
+            <!-- ==================================
+                 ADMIN DASHBOARD - NEW FEATURE
+            =================================== -->
+
+            <section id="admin" class="page" hidden>
+
+                <!-- ADMIN HEADER -->
+
+                <div class="page-heading diary-heading">
+
+                    <div>
+
+                        <h1>Quản trị hệ thống</h1>
+
+                        <p class="page-description">
+                            Quản lý dữ liệu và nội dung VitaScan.
+                        </p>
+
+                    </div>
+
+                    <button id="adminRefresh"
+                            type="button"
+                            class="secondary">
+
+                        Làm mới
+
+                    </button>
+
+                </div>
+
+                <!-- ADMIN STATISTICS -->
+
+                <div id="adminStats"
+                     class="admin-stats">
+                </div>
+
+                <!-- ADMIN MANAGEMENT -->
+
+                <article class="card admin-console">
+
+                    <!-- MANAGEMENT TABS -->
+
+                    <div class="admin-tabs"
+                         aria-label="Nhóm quản trị">
+
+                        <button type="button"
+                                data-admin-tab="users">
+
+                            Người dùng
+
+                        </button>
+
+                        <button type="button"
+                                data-admin-tab="foods">
+
+                            Thực phẩm
+
+                        </button>
+
+                        <button type="button"
+                                data-admin-tab="posts">
+
+                            Bài viết
+
+                        </button>
+
+                        <button type="button"
+                                data-admin-tab="comments">
+
+                            Bình luận
+
+                        </button>
+
+                    </div>
+
+                    <!-- SEARCH -->
+
+                    <form id="adminSearchForm"
+                          class="admin-search">
+
+                        <input id="adminSearch"
+                               type="search"
+                               placeholder="Tìm kiếm tên hoặc email..."
+                               aria-label="Tìm kiếm dữ liệu">
+
+                        <button type="submit"
+                                class="secondary">
+
+                            Tìm kiếm
+
+                        </button>
+
+                    </form>
+
+                    <!-- FOOD MANAGEMENT FORM -->
+
+                    <div id="adminFoodEditor"
+                         class="admin-food-editor"
+                         hidden>
+
+                        <h2 id="adminFoodHeading">
+                            Thêm món ăn
+                        </h2>
+
+                        <form id="adminFoodForm">
+
+                            <input id="adminFoodId"
+                                   name="id"
+                                   type="hidden">
+
+                            <label>
+
+                                Tên món
+
+                                <input type="text"
+                                       name="name"
+                                       maxlength="120"
+                                       required>
+
+                            </label>
+
+                            <div class="admin-nutrients">
+
+                                <label>
+
+                                    Calories / 100 g
+
+                                    <input name="kcal"
+                                           type="number"
+                                           min="0"
+                                           max="1000"
+                                           step="0.01"
+                                           required>
+
+                                </label>
+
+                                <label>
+
+                                    Protein (g)
+
+                                    <input name="protein"
+                                           type="number"
+                                           min="0"
+                                           max="100"
+                                           step="0.01"
+                                           required>
+
+                                </label>
+
+                                <label>
+
+                                    Carb (g)
+
+                                    <input name="carbs"
+                                           type="number"
+                                           min="0"
+                                           max="100"
+                                           step="0.01"
+                                           required>
+
+                                </label>
+
+                                <label>
+
+                                    Fat (g)
+
+                                    <input name="fat"
+                                           type="number"
+                                           min="0"
+                                           max="100"
+                                           step="0.01"
+                                           required>
+
+                                </label>
+
+                            </div>
+
+                            <div class="actions">
+
+                                <button type="submit">
+
+                                    Lưu món
+
+                                </button>
+
+                                <button type="button"
+                                        id="adminFoodCancel"
+                                        class="secondary">
+
+                                    Hủy / Thêm mới
+
+                                </button>
+
+                            </div>
+
+                            <p class="muted">
+                                Nhập số liệu đã kiểm chứng trên 100 g.
+                                Món đã có trong nhật ký không thể xóa.
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                    <!-- ADMIN DATA TABLE -->
+
+                    <div id="adminUsers"></div>
+
+                    <!-- PAGINATION -->
+
+                    <div id="adminPager"
+                         class="actions">
+                    </div>
+
+                </article>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>© VitaScan</span>
+
+            <span>Dữ liệu dinh dưỡng tham khảo</span>
+
+        </footer>
+
+    </div>
+
+    <script type="module"
+            src="/assets/js/app.js">
+    </script>
+
+</body>
+
+</html>

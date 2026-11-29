@@ -1,0 +1,24 @@
+import {DatabaseSync} from 'node:sqlite';
+import {mkdirSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+export const runtime=process.env.VITASCAN_DATA_DIR || fileURLToPath(new URL('./runtime/',import.meta.url));
+mkdirSync(join(runtime,'media'),{recursive:true});
+export const db=new DatabaseSync(join(runtime,'vitascan.sqlite'));
+db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,name TEXT NOT NULL,email TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'user',age INTEGER,height_cm REAL,weight_kg REAL,goal_weight_kg REAL,calorie_goal INTEGER NOT NULL DEFAULT 2000);
+CREATE TABLE IF NOT EXISTS foods(id INTEGER PRIMARY KEY,name TEXT NOT NULL UNIQUE,kcal REAL,protein REAL,carbs REAL,fat REAL);
+CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,csrf TEXT NOT NULL,user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS food_logs(id INTEGER PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,food_id INTEGER NOT NULL REFERENCES foods(id),food_name TEXT,grams REAL,kcal REAL,protein REAL,carbs REAL,fat REAL,meal TEXT,eaten_on TEXT);
+CREATE TABLE IF NOT EXISTS weight_logs(user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,measured_on TEXT,weight_kg REAL,PRIMARY KEY(user_id,measured_on));
+CREATE TABLE IF NOT EXISTS chat_messages(id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,role TEXT,content TEXT);
+CREATE TABLE IF NOT EXISTS posts(id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,body TEXT,media_path TEXT,media_type TEXT,created_at TEXT);
+CREATE TABLE IF NOT EXISTS likes(post_id INTEGER REFERENCES posts(id) ON DELETE CASCADE,user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,PRIMARY KEY(post_id,user_id));
+CREATE TABLE IF NOT EXISTS comments(id INTEGER PRIMARY KEY,post_id INTEGER REFERENCES posts(id) ON DELETE CASCADE,user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,body TEXT);
+CREATE INDEX IF NOT EXISTS logs_user_date ON food_logs(user_id,eaten_on); CREATE INDEX IF NOT EXISTS chat_user ON chat_messages(user_id,id);`);
+export const get=(sql,...args)=>db.prepare(sql).get(...args);
+export const all=(sql,...args)=>db.prepare(sql).all(...args);
+export const run=(sql,...args)=>db.prepare(sql).run(...args);
+export function transaction(fn){db.exec('BEGIN');try{const out=fn();db.exec('COMMIT');return out;}catch(e){db.exec('ROLLBACK');throw e;}}
+if(!get('SELECT id FROM foods LIMIT 1'))transaction(()=>{for(const line of readFileSync(new URL('./data/vn_food_nutrition.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1)){const [name,...nums]=line.split(',');run('INSERT INTO foods(name,kcal,protein,carbs,fat) VALUES(?,?,?,?,?)',name,...nums.map(Number));}});
+export const userById=id=>id==null?null:get('SELECT id,name,email,role,age,height_cm,weight_kg,goal_weight_kg,calorie_goal FROM users WHERE id=?',id)||null;

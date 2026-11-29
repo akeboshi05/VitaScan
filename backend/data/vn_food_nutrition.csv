@@ -1,0 +1,131 @@
+name,kcal,protein,carbs,fat
+Cơm trắng,130,2.7,28.2,0.3
+Phở bò,105,6.5,13,3
+Bún bò Huế,115,6,14,4
+Bánh mì thịt,260,11,32,10
+Cơm tấm sườn,190,9,24,6.5
+Gỏi cuốn,120,6,18,3
+Bánh cuốn,145,5,24,3.5
+Bún chả,175,9,20,6.5
+Cháo gà,65,4,9,1.4
+Ức gà chín,165,31,0,3.6
+Trứng luộc,155,12.6,1.1,10.6
+Thịt bò nạc chín,200,29,0,9
+Cá hồi chín,206,22,0,12
+Đậu phụ,80,8,2,4.5
+Khoai lang luộc,86,1.6,20,0.1
+Bắp luộc,96,3.4,21,1.5
+Rau muống luộc,25,2.6,4,0.2
+Bông cải xanh luộc,35,2.4,7.2,0.4
+Dưa leo,15,0.7,3.6,0.1
+Cà chua,18,0.9,3.9,0.2
+Chuối,89,1.1,22.8,0.3
+Táo,52,0.3,13.8,0.2
+Cam,47,0.9,11.8,0.1
+Xoài,60,0.8,15,0.4
+Sữa tươi không đường,61,3.2,4.8,3.3
+Sữa chua không đường,63,3.5,4.7,3.3
+Yến mạch khô,389,16.9,66.3,6.9
+Bún tươi,110,1.8,25,0.2
+Miến gà,100,5,17,1.5
+Bánh xèo,200,7,23,9
+Mì Quảng,149,7,19,5
+Canh khổ qua nhồi thịt,59,5,3,3
+Phở gà,99,6,12,3
+Phở tái,107,7,13,3
+Phở xào bò,195,9,24,7
+Bún riêu cua,95,5,12,3
+Bún mắm,116,7,13,4
+Bún thịt nướng,191,9,23,7
+Bún đậu mắm tôm,231,11,22,11
+Bún cá,103,7,12,3
+Bún mọc,112,6,13,4
+Bún thang,99,7,11,3
+Bún sườn,125,7,13,5
+Bún ốc,90,5,13,2
+Bún bò Nam Bộ,182,10,22,6
+Hủ tiếu Nam Vang,120,7,14,4
+Hủ tiếu bò kho,137,8,15,5
+Hủ tiếu xào,195,8,25,7
+Bánh canh cua,107,6,14,3
+Bánh canh giò heo,142,7,15,6
+Bánh canh cá lóc,106,7,15,2
+Miến lươn,145,8,17,5
+Miến xào cua,178,8,23,6
+Mì hoành thánh,128,7,16,4
+Mì xào hải sản,195,9,24,7
+Cao lầu,199,9,25,7
+Bánh đa cua,120,6,15,4
+Cơm gà Hội An,190,10,24,6
+Cơm gà xối mỡ,243,12,24,11
+Cơm chiên dương châu,208,7,27,8
+Cơm chiên hải sản,199,8,26,7
+Cơm tấm bì chả,212,10,25,8
+Cơm tấm sườn bì chả,221,11,24,9
+Cơm cháy chà bông,406,10,60,14
+Cơm lam,161,3,35,1
+Cơm hến,157,7,21,5
+Cơm nắm muối mè,189,4,32,5
+Cháo lòng,79,5,8,3
+Cháo vịt,83,5,9,3
+Cháo cá lóc,74,5,9,2
+Cháo thịt bằm,83,4,10,3
+Cháo sườn,91,4,12,3
+Xôi gà,226,9,34,6
+Xôi đậu xanh,228,6,42,4
+Xôi gấc,241,4,45,5
+Xôi mặn,252,8,37,8
+Xôi xéo,247,6,40,7
+Xôi bắp,196,4,36,4
+Bánh mì trứng,249,10,32,9
+Bánh mì chả cá,257,12,32,9
+Bánh mì xíu mại,237,9,30,9
+Bánh bao nhân thịt,236,9,32,8
+Bánh giò,187,6,25,7
+Bánh chưng,241,6,34,9
+Bánh tét nhân đậu thịt,241,6,34,9
+Bánh bèo,144,4,23,4
+Bánh nậm,140,4,22,4
+Bánh bột lọc,175,4,33,3
+Bánh ít trần,201,5,34,5
+Bánh khọt,206,6,23,10
+Bánh căn,179,5,24,7
+Bánh hỏi thịt nướng,203,9,26,7
+Bánh tráng trộn,249,5,37,9
+Bánh tráng nướng,289,8,35,13
+Chả giò,267,10,23,15
+Nem chua,169,16,6,9
+Nem nướng,226,17,8,14
+Chả lụa,182,19,4,10
+Chả cá chiên,191,16,7,11
+Chả trứng hấp,167,13,4,11
+Bò kho,140,12,5,8
+Bò lúc lắc,199,19,6,11
+Bò xào rau cần,135,13,5,7
+Gà kho gừng,190,20,5,10
+Gà luộc,168,24,0,8
+Gà nướng,212,23,3,12
+Vịt quay,287,18,2,23
+Thịt kho trứng,251,15,5,19
+Thịt kho tiêu,236,18,5,16
+Sườn ram,261,20,7,17
+Sườn xào chua ngọt,242,16,13,14
+Cá kho tộ,164,18,5,8
+Cá lóc nướng trui,137,23,0,5
+Cá basa kho,184,15,4,12
+Tôm rim,154,19,6,6
+Mực xào chua ngọt,129,13,8,5
+Đậu hũ sốt cà chua,102,7,5,6
+Rau muống xào tỏi,75,2.5,5,5
+Canh chua cá,54,5,4,2
+Canh cua rau đay,38,3,3,1.5
+Canh bí đỏ thịt bằm,58,4,6,2
+Canh cải thịt bằm,42,4,2,2
+Canh rong biển đậu hũ,38,3,2,2
+Gỏi gà bắp cải,134,12,8,6
+Gỏi đu đủ tôm thịt,116,8,12,4
+Gỏi ngó sen tôm thịt,125,8,12,5
+Chè đậu xanh,126,4,23,2
+Chè ba màu,157,3,25,5
+Chè bưởi,143,2,27,3
+Bánh da lợn,219,2,37,7
